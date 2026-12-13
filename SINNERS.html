@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SINNERS BANDOENG — Trio dari Bandung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#3B873E; --green-d:#2E6F31; --ink:#111311; --ink2:#1C1F1C; --lemon:#F6E97B;
+  --paper:#FAFBF9; --text:#121212; --muted:#5b625b; --line:#dfe4dc;
+  --head:'Syne','Trebuchet MS',sans-serif; --body:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--body);background:var(--paper);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--head);line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;display:inline-block;position:relative;text-shadow:3px 3px 0 var(--lemon)}
+.dark h2{color:#fff;text-shadow:3px 3px 0 var(--green)}
+section{padding:88px 0;position:relative}
+.sub{color:var(--muted);max-width:56ch;margin-top:12px}
+.dark .sub{color:#b9c2b8}
+.dark{background:var(--ink);color:#f2f5f0}
+.head{margin-bottom:40px}
+
+/* buttons: offset shadow ala logo */
+.btn{display:inline-block;font:700 .95rem var(--body);padding:13px 22px;border:2px solid var(--ink);background:var(--green);color:#fff;
+  box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s;clip-path:none}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.alt{background:var(--lemon);color:var(--ink)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor;box-shadow:4px 4px 0 var(--green)}
+.dark .btn{border-color:var(--lemon);box-shadow:4px 4px 0 var(--lemon)}
+.dark .btn.alt{border-color:var(--lemon);box-shadow:4px 4px 0 var(--green)}
+
+/* navbar */
+nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(250,251,249,.92);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.1rem var(--head)}
+.brand svg{width:38px;height:38px}
+.links{display:flex;gap:22px;align-items:center;font-weight:500;font-size:.92rem}
+.links a:not(.btn){position:relative;padding:4px 0}
+.links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--green);transform:skewX(-30deg);transition:width .2s}
+.links a:not(.btn):hover::after,.links a.on::after{width:100%}
+.links .btn{padding:8px 16px;font-size:.85rem;box-shadow:3px 3px 0 var(--ink)}
+.burger{display:none;background:none;border:2px solid var(--ink);padding:6px 10px;font:700 1rem var(--body);cursor:pointer}
+
+/* hero */
+#hero{background:var(--ink);color:#fff;padding:140px 0 120px;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 92%,0 100%)}
+#hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative;z-index:2}
+#hero::before{content:"";position:absolute;right:-8%;top:0;bottom:0;width:48%;background:var(--green);transform:skewX(-14deg);opacity:.95}
+#hero::after{content:"";position:absolute;right:36%;top:0;bottom:0;width:14px;background:var(--lemon);transform:skewX(-14deg)}
+.tag{display:inline-block;background:var(--lemon);color:var(--ink);font-weight:700;font-size:.85rem;padding:4px 12px;transform:skewX(-12deg);margin-bottom:18px}
+#hero h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:800;text-shadow:5px 5px 0 var(--green-d)}
+#hero p{max-width:44ch;margin:20px 0 30px;color:#d6dcd4;font-size:1.1rem}
+.cta{display:flex;gap:16px;flex-wrap:wrap}
+.hero-logo{justify-self:center;width:min(380px,80%);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(-3deg)}}
+
+/* members */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{background:#fff;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--green);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+.card:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--green)}
+.avatar{aspect-ratio:1/0.8;display:grid;place-items:center;position:relative;overflow:hidden;border-bottom:2px solid var(--ink);clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
+.avatar span{font:800 3.6rem var(--head);color:#fff;text-shadow:5px 5px 0 var(--ink);z-index:1}
+.avatar svg{position:absolute;width:90%;opacity:.18;right:-25%;bottom:-25%}
+.card-b{padding:20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:1.5rem}
+.role{color:var(--green-d);font-weight:700}
+.quote{font-style:italic;color:var(--muted)}
+.more{max-height:0;overflow:hidden;transition:max-height .35s ease;font-size:.95rem}
+.card.open .more{max-height:240px}
+.toggle{margin-top:auto;align-self:flex-start;background:none;border:none;border-bottom:3px solid var(--lemon);font:700 .9rem var(--body);cursor:pointer;padding:2px 0;color:var(--ink)}
+
+/* music */
+.tracks{display:grid;gap:14px}
+.track{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center;background:var(--ink2);border:2px solid #2e332e;padding:14px 18px;transition:border-color .2s,transform .2s}
+.track:hover{border-color:var(--lemon)}
+.track.playing{border-color:var(--lemon);box-shadow:5px 5px 0 var(--green)}
+.play{width:56px;height:56px;border:2px solid var(--ink);background:var(--lemon);color:var(--ink);font-size:1.2rem;cursor:pointer;clip-path:polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%);transition:transform .15s}
+.play:hover{transform:scale(1.08) rotate(-6deg)}
+.tinfo h3{font-size:1.15rem;color:#fff}
+.tinfo small{color:#a9b3a8}
+.bar{height:6px;background:#333a33;margin-top:10px;cursor:pointer;position:relative;transform:skewX(-20deg)}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--lemon)}
+.time{font:500 .85rem var(--body);color:#a9b3a8;white-space:nowrap}
+.stream{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
+.chip{border:2px solid var(--lemon);color:var(--lemon);padding:8px 16px;font-weight:700;font-size:.9rem;transition:background .2s,color .2s}
+.chip:hover{background:var(--lemon);color:var(--ink)}
+
+/* gigs */
+.filters{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.f{font:700 .9rem var(--body);padding:8px 18px;border:2px solid var(--ink);background:#fff;cursor:pointer;transform:skewX(-10deg);transition:.15s}
+.f.on{background:var(--green);color:#fff;box-shadow:3px 3px 0 var(--lemon)}
+.gig{display:grid;grid-template-columns:90px 1fr auto;gap:20px;align-items:center;padding:18px 0;border-bottom:2px solid var(--line);transition:padding-left .2s}
+.gig:hover{padding-left:12px}
+.date{background:var(--ink);color:#fff;text-align:center;padding:8px 0;box-shadow:4px 4px 0 var(--lemon)}
+.date b{display:block;font:800 1.8rem var(--head);line-height:1}
+.date small{font-size:.78rem;color:var(--lemon)}
+.gig h3{font-size:1.2rem}
+.gig p{color:var(--muted);font-size:.92rem}
+.st{font-weight:700;font-size:.82rem;padding:6px 14px;border:2px solid var(--ink);white-space:nowrap}
+.st.ok{background:var(--green);color:#fff}.st.low{background:var(--lemon)}.st.sold,.st.done{background:#e8ebe6;color:#666;border-color:#aab}
+.empty{padding:30px 0;color:var(--muted)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:48px}
+form{display:grid;gap:14px;background:#fff;padding:26px;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--lemon)}
+label{font-weight:700;font-size:.9rem;display:grid;gap:5px}
+input,select,textarea{font:inherit;padding:11px 12px;border:2px solid var(--ink);background:var(--paper);border-radius:0;width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--green);outline-offset:0}
+.soc{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.soc a{border:2px solid var(--ink);padding:7px 14px;font-weight:700;font-size:.9rem;background:#fff;box-shadow:3px 3px 0 var(--green);transition:.15s}
+.soc a:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--green)}
+.toast{position:fixed;right:20px;bottom:20px;background:var(--green);color:#fff;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--lemon);padding:16px 20px;max-width:340px;font-weight:700;transform:translateY(140%);transition:transform .35s;z-index:120}
+.toast.show{transform:none}
+footer{background:var(--ink);color:#a9b3a8;text-align:center;padding:30px 20px;font-size:.9rem}
+
+@media(max-width:900px){
+  .links{position:fixed;inset:64px 0 auto;background:var(--paper);flex-direction:column;padding:20px;border-bottom:2px solid var(--ink);display:none;gap:16px}
+  .links.show{display:flex}.burger{display:block}
+  #hero .wrap,.contact{grid-template-columns:1fr}
+  #hero::before{width:70%;right:-30%;opacity:.5}#hero::after{display:none}
+  .hero-logo{width:200px;order:-1;justify-self:start}
+  .grid3{grid-template-columns:1fr}
+  }
+@media(max-width:560px){
+  section{padding:64px 0}
+  .gig{grid-template-columns:70px 1fr}.gig .st{grid-column:2;justify-self:start}
+  .track{grid-template-columns:48px 1fr}.time{grid-column:2}.play{width:48px;height:48px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- Logo: bintang + potongan putih + bayangan hitam & lemon -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <polygon id="st" points="50,6 61.2,36.6 93.7,37.8 68.1,57.9 77,89.2 50,71 23,89.2 31.9,57.9 6.3,37.8 38.8,36.6"/>
+    <clipPath id="stc"><use href="#st"/></clipPath>
+    <symbol id="logo" viewBox="0 0 108 104">
+      <use href="#st" transform="translate(10 10)" fill="#F6E97B"/>
+      <use href="#st" transform="translate(5 5)" fill="#111311"/>
+      <use href="#st" fill="#3B873E"/>
+      <g clip-path="url(#stc)"><polygon points="2,50 46,38 48,45 4,58" fill="#fff"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a href="#hero" class="brand"><svg><use href="#logo"/></svg>SINNERS BANDOENG</a>
+    <button class="burger" id="burger" aria-label="Buka menu">Menu</button>
+    <div class="links" id="links">
+      <a href="#hero">Beranda</a><a href="#anggota">Anggota</a><a href="#musik">Musik</a><a href="#gig">Jadwal</a><a href="#kontak">Kontak</a>
+      <a class="btn" href="#kontak">Booking</a>
+    </div>
+  </div>
+</nav>
+
+<header id="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">Trio asal Bandung</span>
+      <h1>SINNERS BANDOENG</h1>
+      <p>Tiga suara, satu bintang, tanpa basa-basi. Lahir dari skena Bandung, dibawa ke panggung mana pun yang mau mendengar.</p>
+      <div class="cta">
+        <a class="btn alt" href="#musik">Dengarkan Rilis Terbaru</a>
+        <a class="btn ghost" href="#gig">Lihat Jadwal Manggung</a>
+      </div>
+    </div>
+    <svg class="hero-logo" viewBox="0 0 108 104" role="img" aria-label="Logo bintang"><use href="#logo"/></svg>
+  </div>
+</header>
+
+<section id="anggota">
+  <div class="wrap">
+    <div class="head"><h2>Line-up: tiga orang, satu bunyi</h2><p class="sub">Klik "Baca selengkapnya" untuk mengenal tiap anggota.</p></div>
+    <div class="grid3" id="members"></div>
+  </div>
+</section>
+
+<section id="musik" class="dark">
+  <div class="wrap">
+    <div class="head"><h2>Musik &amp; rilisan</h2><p class="sub">Tekan bintang untuk memutar. Klik bilah progres untuk melompat. Pemutar ini simulasi — ganti dengan file audio asli di bagian JavaScript.</p></div>
+    <div class="tracks" id="tracks"></div>
+    <div class="stream">
+      <a class="chip" href="#" target="_blank" rel="noopener">Spotify</a>
+      <a class="chip" href="#" target="_blank" rel="noopener">Apple Music</a>
+      <a class="chip" href="#" target="_blank" rel="noopener">YouTube</a>
+      <a class="chip" href="#" target="_blank" rel="noopener">Bandcamp</a>
+    </div>
+  </div>
+</section>
+
+<section id="gig">
+  <div class="wrap">
+    <div class="head"><h2>Jadwal manggung</h2></div>
+    <div class="filters" role="group" aria-label="Filter jadwal">
+      <button class="f on" data-f="all">Semua</button><button class="f" data-f="up">Mendatang</button><button class="f" data-f="past">Sudah lewat</button>
+    </div>
+    <div id="gigs"></div>
+  </div>
+</section>
+
+<section id="kontak" class="dark">
+  <div class="wrap contact">
+    <div>
+      <h2>Kontak &amp; booking</h2>
+      <p class="sub">Gigs, festival, acara kampus, atau kolaborasi. Isi formulir dan kami balas dalam 2 hari kerja.</p>
+      <div class="soc"><a href="#">Instagram @sinnersbandoeng</a><a href="#">TikTok</a><a href="#">YouTube</a><a href="mailto:booking@sinnersbandoeng.com">booking@sinnersbandoeng.com</a></div>
+    </div>
+    <form id="form" style="color:var(--text)">
+      <label>Nama<input name="n" required autocomplete="name"></label>
+      <label>Email<input type="email" name="e" required autocomplete="email"></label>
+      <label>Jenis acara<select name="t"><option>Gig / konser</option><option>Festival</option><option>Acara kampus</option><option>Acara privat</option><option>Kolaborasi</option></select></label>
+      <label>Pesan<textarea name="m" rows="4" required></textarea></label>
+      <button class="btn" type="submit">Kirim permintaan</button>
+    </form>
+  </div>
+</section>
+
+<footer>© 2026 SINNERS BANDOENG. Bandung, Jawa Barat.</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+/* ===== DATA (ganti sesuai kebutuhan) ===== */
+const members=[
+  {n:'YDA',i:'YDA',r:'Vocal',q:'"Suara paling jujur itu yang hampir pecah."',b:'Penulis lirik dan wajah depan panggung. Menulis tentang kota, hujan Bandung, dan hal-hal yang sulit diucapkan langsung.',c:'#3B873E'},
+  {n:'RVA',i:'RVA',r:'Guitarist',q:'"Satu riff yang tepat lebih berharga dari sepuluh solo."',b:'Pembangun karakter bunyi band. Gemar mengutak-atik pedal efek dan menyusun riff sebelum lagu punya judul.',c:'#2E6F31'},
+  {n:'DFL',i:'DFL',r:'Backing Vocal / Bassist',q:'"Dasar yang kuat membuat yang lain bebas terbang."',b:'Penjaga groove sekaligus lapisan harmoni di belakang vokal. Juga yang paling rapi mengurus jadwal dan perlengkapan.',c:'#1C1F1C'}
+];
+const tracks=[
+  {t:'Bintang di Tepi Dago',y:2026,d:214,k:'Single terbaru'},
+  {t:'Dosa Kecil',y:2026,d:187,k:'Single'},
+  {t:'Hujan Sore di Braga',y:2025,d:242,k:'EP "Pecah Belah"'},
+  {t:'Potongan Diagonal',y:2025,d:203,k:'EP "Pecah Belah"'}
+];
+const gigs=[
+  {d:'2026-10-18',v:'Braga Live Corner',c:'Bandung',s:'done'},
+  {d:'2026-11-29',v:'Jatinangor Campus Fest',c:'Sumedang',s:'done'},
+  {d:'2027-01-23',v:'Dago Atas Open Stage',c:'Bandung',s:'ok'},
+  {d:'2027-02-14',v:'Cimahi Bunker Gigs',c:'Cimahi',s:'low'},
+  {d:'2027-03-06',v:'Lembang Pine Stage',c:'Lembang',s:'sold'},
+  {d:'2027-04-11',v:'Rumah Musik Jakarta Selatan',c:'Jakarta',s:'ok'}
+];
+const sLabel={ok:'Tiket tersedia',low:'Hampir habis',sold:'Sold out',done:'Selesai'};
+const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+const star='<svg viewBox="0 0 100 100"><polygon fill="#fff" points="50,6 61.2,36.6 93.7,37.8 68.1,57.9 77,89.2 50,71 23,89.2 31.9,57.9 6.3,37.8 38.8,36.6"/></svg>';
+
+/* nav */
+$('#burger').onclick=()=>$('#links').classList.toggle('show');
+$$('#links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('show'));
+
+/* anggota */
+$('#members').innerHTML=members.map((m,i)=>`
+ <article class="card"><div class="avatar" style="background:${m.c}">${star}<span>${m.i}</span></div>
+ <div class="card-b"><h3>${m.n}</h3><div class="role">${m.r}</div><p class="quote">${m.q}</p>
+ <div class="more" id="m${i}"><p style="padding-top:8px">${m.b}</p></div>
+ <button class="toggle" aria-expanded="false" aria-controls="m${i}">Baca selengkapnya</button></div></article>`).join('');
+$$('.toggle').forEach(b=>b.onclick=()=>{const c=b.closest('.card'),o=c.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Tutup':'Baca selengkapnya'});
+
+/* pemutar (simulasi; untuk audio asli tambahkan src: 'file.mp3' lalu pakai new Audio(src)) */
+let cur=null,timer=null;
+$('#tracks').innerHTML=tracks.map((t,i)=>`
+ <div class="track" data-i="${i}"><button class="play" aria-label="Putar ${t.t}">▶</button>
+ <div class="tinfo"><h3>${t.t}</h3><small>${t.k} · ${t.y}</small><div class="bar" role="slider" aria-label="Progres" tabindex="0"><i></i></div></div>
+ <div class="time">0:00 / ${fmt(t.d)}</div></div>`).join('');
+tracks.forEach(t=>t.p=0);
+function stop(){clearInterval(timer);if(cur!=null){const e=$$('.track')[cur];e.classList.remove('playing');$('.play',e).textContent='▶'}cur=null}
+function draw(i){const t=tracks[i],e=$$('.track')[i];$('.bar i',e).style.width=(t.p/t.d*100)+'%';$('.time',e).textContent=`${fmt(Math.floor(t.p))} / ${fmt(t.d)}`}
+$$('.play').forEach((b,i)=>b.onclick=()=>{
+  if(cur===i){stop();return}
+  stop();cur=i;const e=$$('.track')[i];e.classList.add('playing');b.textContent='❚❚';
+  timer=setInterval(()=>{tracks[i].p+=.25;if(tracks[i].p>=tracks[i].d){tracks[i].p=0;stop()}draw(i)},250);
+});
+$$('.bar').forEach((b,i)=>b.onclick=e=>{const r=b.getBoundingClientRect();tracks[i].p=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*tracks[i].d;draw(i)});
+
+/* gig */
+const today=new Date('2026-12-12');
+function renderGigs(f='all'){
+  const list=gigs.filter(g=>{const up=new Date(g.d)>=today;return f==='all'||(f==='up'?up:!up)});
+  $('#gigs').innerHTML=list.length?list.map(g=>{const d=new Date(g.d),past=d<today,s=past?'done':g.s;
+   return `<div class="gig"><div class="date"><b>${d.getDate()}</b><small>${MON[d.getMonth()]} ${d.getFullYear()}</small></div>
+   <div><h3>${g.v}</h3><p>${g.c}</p></div><span class="st ${s}">${sLabel[s]}</span></div>`}).join(''):'<p class="empty">Belum ada jadwal di kategori ini.</p>';
+}
+$$('.f').forEach(b=>b.onclick=()=>{$$('.f').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderGigs(b.dataset.f)});
+renderGigs();
+
+/* form */
+$('#form').onsubmit=e=>{e.preventDefault();const n=e.target.n.value.trim();
+  const t=$('#toast');t.textContent=`Terima kasih, ${n}! Permintaanmu sudah kami terima.`;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),4000);e.target.reset()};
+
+/* nav aktif */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)$$('#links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{threshold:.5});
+$$('header,section').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
